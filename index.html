@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Z4ganX | Bio</title>
+    <title>MinhQuan | bio</title>
     <!-- Icons FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
@@ -31,7 +31,7 @@
             padding: 40px 15px;
         }
 
-        /* 1. HÌNH NỀN KATANA ĐỘNG */
+        /* 1. HÌNH NỀN KATANA */
         .wallpaper-container {
             position: fixed;
             top: 0;
@@ -66,7 +66,7 @@
             pointer-events: none;
         }
 
-        /* 2. MÀN HÌNH CHỜ CLICK TO ENTER */
+        /* 2. MÀN HÌNH CHỜ */
         #enter-overlay {
             position: fixed;
             top: 0;
@@ -99,20 +99,20 @@
         .cursor-dot {
             width: 6px;
             height: 6px;
-            background: #fff;
+            background: #38bdf8;
             position: fixed;
             border-radius: 50%;
             pointer-events: none;
             z-index: 10000;
             transform: translate(-50%, -50%);
-            box-shadow: 0 0 10px #fff;
+            box-shadow: 0 0 12px #38bdf8;
             transition: width 0.2s, height 0.2s;
         }
 
         .cursor-ring {
             width: 38px;
             height: 38px;
-            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            border: 1.5px solid rgba(56, 189, 248, 0.6);
             position: fixed;
             border-radius: 50%;
             pointer-events: none;
@@ -124,17 +124,17 @@
         body.cursor-hover .cursor-dot {
             width: 10px;
             height: 10px;
-            background: #ffffff;
-            box-shadow: 0 0 15px #fff;
+            background: #38bdf8;
+            box-shadow: 0 0 18px #38bdf8;
         }
         body.cursor-hover .cursor-ring {
             width: 56px;
             height: 56px;
-            border-color: rgba(255, 255, 255, 0.95);
-            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(56, 189, 248, 0.95);
+            background: rgba(56, 189, 248, 0.1);
         }
 
-        /* 4. CARD BIO Ở GIỮA TO RÕ */
+        /* 4. CARD BIO Ở GIỮA */
         .scene {
             perspective: 1000px;
             position: relative;
@@ -146,14 +146,14 @@
 
         .container {
             width: 100%;
-            background: rgba(10, 10, 13, 0.75);
+            background: rgba(10, 12, 18, 0.78);
             backdrop-filter: blur(28px);
             -webkit-backdrop-filter: blur(28px);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(56, 189, 248, 0.2);
             border-radius: 28px;
             padding: 45px 36px;
             text-align: center;
-            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.95), inset 0 0 25px rgba(255, 255, 255, 0.04);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.95), 0 0 35px rgba(0, 102, 255, 0.15);
             transform-style: preserve-3d;
             transition: transform 0.1s ease-out;
         }
@@ -171,8 +171,8 @@
             height: 125px;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid rgba(255, 255, 255, 0.9);
-            box-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(56, 189, 248, 0.8);
+            box-shadow: 0 0 35px rgba(56, 189, 248, 0.35);
             transition: transform 0.3s ease;
         }
 
@@ -180,27 +180,56 @@
             transform: scale(1.05) rotate(3deg);
         }
 
+        /* HIỆU ỨNG TÊN DUONG MINH QUAN */
+        .name-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            transform: translateZ(30px);
+        }
+
+        .name-star {
+            color: #38bdf8;
+            font-size: 1.15rem;
+            animation: pulseRotate 3s infinite linear;
+            text-shadow: 0 0 12px #38bdf8;
+        }
+
+        @keyframes pulseRotate {
+            0% { transform: rotate(0deg) scale(0.9); opacity: 0.7; }
+            50% { transform: rotate(180deg) scale(1.15); opacity: 1; }
+            100% { transform: rotate(360deg) scale(0.9); opacity: 0.7; }
+        }
+
         .name {
             font-size: 1.85rem;
             font-weight: 800;
-            letter-spacing: 2px;
-            color: #ffffff;
-            margin-bottom: 8px;
-            text-shadow: 0 0 18px rgba(255,255,255,0.45);
-            transform: translateZ(30px);
+            letter-spacing: 1.5px;
+            background: linear-gradient(135deg, #ffffff 0%, #bae6fd 60%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.5));
+        }
+
+        .verify-badge {
+            color: #38bdf8;
+            font-size: 1.15rem;
+            filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.9));
         }
 
         .bio {
             font-size: 1.05rem;
             font-weight: 700;
-            color: #e4e4e7;
+            color: #cbd5e1;
             margin-bottom: 28px;
             letter-spacing: 1.5px;
-            text-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
             transform: translateZ(25px);
         }
 
-        /* 5. CÁC NÚT LIÊN KẾT */
+        /* 5. TẤT CẢ CÁC DÒNG LINK ĐỀU MÀU XANH THEME */
         .links {
             display: flex;
             flex-direction: column;
@@ -213,8 +242,8 @@
             overflow: hidden;
             display: flex;
             align-items: center;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.11);
+            background: rgba(0, 102, 255, 0.08); /* Nền xanh */
+            border: 1px solid rgba(0, 149, 255, 0.35); /* Viền xanh */
             padding: 16px 22px;
             border-radius: 16px;
             color: #f4f4f5;
@@ -254,15 +283,17 @@
 
         .link-item .chevron {
             font-size: 0.9rem;
-            opacity: 0.4;
+            opacity: 0.5;
+            color: #38bdf8;
             transition: transform 0.2s, opacity 0.2s;
         }
 
+        /* Hover xanh rực rỡ */
         .link-item:hover {
-            background: rgba(255, 255, 255, 0.13);
-            border-color: rgba(255, 255, 255, 0.5);
+            background: rgba(0, 102, 255, 0.22);
+            border-color: #38bdf8;
             transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 30px rgba(0, 149, 255, 0.4);
             color: #fff;
         }
 
@@ -271,33 +302,13 @@
             transform: translateX(4px);
         }
 
-        /* Nút Zalo */
-        .link-item.zalo-card {
-            border-color: rgba(0, 104, 255, 0.45);
-            background: rgba(0, 104, 255, 0.08);
-        }
-        .link-item.zalo-card:hover {
-            border-color: #0068ff;
-            box-shadow: 0 8px 30px rgba(0, 104, 255, 0.3);
-        }
-
-        /* Nút Discord */
-        .link-item.discord-card {
-            border-color: rgba(88, 101, 242, 0.45);
-            background: rgba(88, 101, 242, 0.08);
-        }
-        .link-item.discord-card:hover {
-            border-color: #5865F2;
-            box-shadow: 0 8px 30px rgba(88, 101, 242, 0.3);
-        }
-
         /* Ripple Effect */
         .ripple {
             position: absolute;
             border-radius: 50%;
             transform: scale(0);
             animation: rippleEffect 0.6s linear;
-            background: rgba(255, 255, 255, 0.25);
+            background: rgba(56, 189, 248, 0.35);
             pointer-events: none;
         }
 
@@ -314,8 +325,8 @@
             pointer-events: none;
             z-index: 10001;
             font-size: 15px;
-            color: #ffffff;
-            text-shadow: 0 0 10px #ffffff, 0 0 18px rgba(255, 255, 255, 0.85);
+            color: #38bdf8;
+            text-shadow: 0 0 10px #38bdf8, 0 0 18px rgba(56, 189, 248, 0.85);
             user-select: none;
         }
 
@@ -325,7 +336,7 @@
             bottom: 30px;
             left: 50%;
             transform: translateX(-50%) translateY(100px);
-            background: rgba(88, 101, 242, 0.95);
+            background: rgba(0, 102, 255, 0.95);
             color: #fff;
             padding: 10px 24px;
             border-radius: 30px;
@@ -385,16 +396,23 @@
                 <img src="avatar.png" alt="Avatar" class="avatar" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=300&q=80'">
             </div>
             
-            <h1 class="name">Z4ganX</h1>
+            <!-- Tên có hiệu ứng sao lấp lánh & tích xanh -->
+            <div class="name-wrapper">
+                <span class="name-star">✦</span>
+                <h1 class="name">Duong Minh Quan</h1>
+                <i class="fa-solid fa-circle-check verify-badge" title="Verified"></i>
+                <span class="name-star">✦</span>
+            </div>
+            
             <p class="bio">LIÊN HỆ VỚI TÔI Ở ĐÂY!</p>
 
-            <!-- Links -->
+            <!-- Toàn bộ Links đồng bộ màu xanh -->
             <div class="links">
                 
                 <!-- Zalo -->
-                <a href="https://zalo.me/0375095291" target="_blank" rel="noopener noreferrer" class="link-item zalo-card">
+                <a href="https://zalo.me/0375095291" target="_blank" rel="noopener noreferrer" class="link-item">
                     <div class="icon">
-                        <svg viewBox="0 0 48 48" width="28" height="28" fill="#0068ff">
+                        <svg viewBox="0 0 48 48" width="28" height="28" fill="#38bdf8">
                             <path d="M24 4C12.95 4 4 12.95 4 24c0 3.96 1.15 7.66 3.13 10.78L4.35 42.9a1 1 0 0 0 1.25 1.25l8.12-2.78C16.84 43.15 20.34 44 24 44c11.05 0 20-8.95 20-20S35.05 4 24 4zm-7.6 15.35h13.2a1.2 1.2 0 0 1 .95 1.93l-8.73 11.07h8.18a1.2 1.2 0 1 1 0 2.4H16.4a1.2 1.2 0 0 1-.95-1.93l8.73-11.07h-7.78a1.2 1.2 0 1 1 0-2.4z"/>
                         </svg>
                     </div>
@@ -405,40 +423,39 @@
                     <i class="fa-solid fa-chevron-right chevron"></i>
                 </a>
 
-                <!-- Discord (LINK CHÍNH THỨC QUA USER ID ĐỂ KẾT BẠN) -->
-                <a href="https://discord.com/users/1299274452084854815" target="_blank" rel="noopener noreferrer" class="link-item discord-card" id="discord-btn">
-                    <div class="icon"><i class="fa-brands fa-discord" style="color: #5865F2;"></i></div>
+                <!-- Discord (Đã bỏ mô tả phụ) -->
+                <a href="https://discord.com/users/1299274452084854815" target="_blank" rel="noopener noreferrer" class="link-item" id="discord-btn">
+                    <div class="icon"><i class="fa-brands fa-discord" style="color: #38bdf8;"></i></div>
                     <div class="text-group">
                         <span class="title">Discord</span>
-                        <span class="subtitle">minhquann_. (Bấm để kết bạn)</span>
                     </div>
                     <i class="fa-solid fa-chevron-right chevron"></i>
                 </a>
 
                 <!-- Facebook -->
                 <a href="https://facebook.com/Z4ganX/" target="_blank" rel="noopener noreferrer" class="link-item">
-                    <div class="icon"><i class="fa-brands fa-facebook" style="color: #1877f2;"></i></div>
+                    <div class="icon"><i class="fa-brands fa-facebook" style="color: #38bdf8;"></i></div>
                     <div class="text-group"><span class="title">Facebook</span></div>
                     <i class="fa-solid fa-chevron-right chevron"></i>
                 </a>
 
                 <!-- TikTok -->
                 <a href="https://www.tiktok.com/@pawxd12" target="_blank" rel="noopener noreferrer" class="link-item">
-                    <div class="icon"><i class="fa-brands fa-tiktok"></i></div>
+                    <div class="icon"><i class="fa-brands fa-tiktok" style="color: #38bdf8;"></i></div>
                     <div class="text-group"><span class="title">TikTok</span></div>
                     <i class="fa-solid fa-chevron-right chevron"></i>
                 </a>
 
                 <!-- Spotify -->
                 <a href="https://open.spotify.com/user/31ztruomgx4hd4cbhup3xr4vlf2a" target="_blank" rel="noopener noreferrer" class="link-item">
-                    <div class="icon"><i class="fa-brands fa-spotify" style="color: #1db954;"></i></div>
+                    <div class="icon"><i class="fa-brands fa-spotify" style="color: #38bdf8;"></i></div>
                     <div class="text-group"><span class="title">Spotify</span></div>
                     <i class="fa-solid fa-chevron-right chevron"></i>
                 </a>
 
                 <!-- Reddit -->
                 <a href="https://www.reddit.com/user/Total-Sea4458/" target="_blank" rel="noopener noreferrer" class="link-item">
-                    <div class="icon"><i class="fa-brands fa-reddit-alien" style="color: #ff4500;"></i></div>
+                    <div class="icon"><i class="fa-brands fa-reddit-alien" style="color: #38bdf8;"></i></div>
                     <div class="text-group"><span class="title">Reddit</span></div>
                     <i class="fa-solid fa-chevron-right chevron"></i>
                 </a>
@@ -486,7 +503,7 @@
             item.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
         });
 
-        // 3. Click Sparks ✦
+        // 3. Click Sparks ✦ Xanh Neon
         const sparkIcons = ['✦', '✧', '★', '•'];
         window.addEventListener('click', (e) => {
             for (let i = 0; i < 7; i++) {
@@ -583,7 +600,7 @@
                 }
             }
             draw() {
-                ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha})`;
+                ctx.fillStyle = `rgba(56, 189, 248, ${this.alpha * 0.6})`;
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                 ctx.fill();

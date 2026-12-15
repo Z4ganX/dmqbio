@@ -1,1 +1,545 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Z4ganX | Bio</title>
+    <!-- Icons FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Space Grotesk', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
 
+        body {
+            background-color: #030303;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            cursor: none;
+        }
+
+        /* 1. HÌNH NỀN KATANA ĐỘNG (SLOW ZOOM + SCANLINE) */
+        .wallpaper-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .wallpaper-bg {
+            width: 100%;
+            height: 100%;
+            background: url('bg.jpg') no-repeat center center/cover;
+            filter: brightness(0.35) contrast(1.15); /* Làm tối nhẹ để nổi bật card */
+            transform: scale(1);
+            animation: slowPanZoom 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes slowPanZoom {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.08) translate(-1%, -1%); }
+        }
+
+        /* Lớp mờ và hiệu ứng bụi tro trôi */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* 2. MÀN HÌNH CHỜ (CLICK TO ENTER) */
+        #enter-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
+        }
+
+        .enter-text {
+            font-size: 1.1rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #e5e7eb;
+            animation: pulseGuns 1.6s infinite ease-in-out;
+        }
+
+        @keyframes pulseGuns {
+            0%, 100% { opacity: 0.25; transform: scale(0.96); }
+            50% { opacity: 1; transform: scale(1.02); text-shadow: 0 0 15px rgba(255,255,255,0.7); }
+        }
+
+        /* 3. CON TRỎ CHUỘT SMOOTH LERP */
+        .cursor-dot {
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px #fff;
+            transition: width 0.2s, height 0.2s;
+        }
+
+        .cursor-ring {
+            width: 36px;
+            height: 36px;
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.25s, height 0.25s, border-color 0.25s;
+        }
+
+        body.cursor-hover .cursor-dot {
+            width: 10px;
+            height: 10px;
+            background: #ffffff;
+            box-shadow: 0 0 15px #fff;
+        }
+        body.cursor-hover .cursor-ring {
+            width: 52px;
+            height: 52px;
+            border-color: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* 4. CARD 3D TILT BIO */
+        .scene {
+            perspective: 1000px;
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 440px;
+        }
+
+        .container {
+            width: 100%;
+            background: rgba(10, 10, 12, 0.72);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 24px;
+            padding: 38px 24px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), inset 0 0 20px rgba(255, 255, 255, 0.03);
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Avatar */
+        .avatar-wrap {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 16px;
+            transform: translateZ(30px);
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 0 35px rgba(255, 255, 255, 0.25);
+            transition: transform 0.3s ease;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05) rotate(3deg);
+        }
+
+        .name {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #ffffff;
+            margin-bottom: 6px;
+            text-shadow: 0 0 15px rgba(255,255,255,0.4);
+            transform: translateZ(25px);
+        }
+
+        /* Tiểu sử gốc */
+        .bio {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #e4e4e7;
+            margin-bottom: 24px;
+            letter-spacing: 1.2px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+            transform: translateZ(20px);
+        }
+
+        /* 5. CÁC NÚT LIÊN KẾT */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transform: translateZ(20px);
+        }
+
+        .link-item {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            padding: 14px 18px;
+            border-radius: 14px;
+            color: #f4f4f5;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .link-item .icon {
+            font-size: 1.35rem;
+            width: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .link-item .text-group {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            text-align: left;
+            margin-left: 10px;
+        }
+
+        .link-item .title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.4px;
+        }
+
+        .link-item .subtitle {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 2px;
+            font-weight: 500;
+        }
+
+        .link-item .chevron {
+            font-size: 0.8rem;
+            opacity: 0.4;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .link-item:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.45);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .link-item:hover .chevron {
+            opacity: 1;
+            transform: translateX(3px);
+        }
+
+        /* Nút Zalo */
+        .link-item.zalo-card {
+            border-color: rgba(0, 104, 255, 0.4);
+            background: rgba(0, 104, 255, 0.08);
+        }
+        .link-item.zalo-card:hover {
+            border-color: #0068ff;
+            box-shadow: 0 8px 25px rgba(0, 104, 255, 0.25);
+        }
+
+        /* Hiệu ứng Ripple click */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: rippleEffect 0.6s linear;
+            background: rgba(255, 255, 255, 0.25);
+            pointer-events: none;
+        }
+
+        @keyframes rippleEffect {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* 6. HIỆU ỨNG TIA SÁNG CHROME ✦ */
+        .star-spark {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10001;
+            font-size: 14px;
+            color: #ffffff;
+            text-shadow: 0 0 8px #ffffff, 0 0 15px rgba(255, 255, 255, 0.8);
+            user-select: none;
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            body { cursor: auto; }
+            .cursor-dot, .cursor-ring { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Màn hình chờ guns.lol -->
+    <div id="enter-overlay">
+        <div class="enter-text">[ CLICK ANYWHERE TO ENTER ]</div>
+    </div>
+
+    <!-- Wallpaper Katana động -->
+    <div class="wallpaper-container">
+        <div class="wallpaper-bg"></div>
+    </div>
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Con trỏ chuột -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+
+    <!-- FILE NHẠC CỦA BẠN (music.mp3) -->
+    <audio id="bg-music" loop src="music.mp3"></audio>
+
+    <!-- 3D Scene Wrapper -->
+    <div class="scene" id="scene">
+        <div class="container" id="card">
+            
+            <!-- Avatar tay dao -->
+            <div class="avatar-wrap">
+                <img src="avatar.png" alt="Avatar" class="avatar" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=300&q=80'">
+            </div>
+            
+            <h1 class="name">Z4ganX</h1>
+            <p class="bio">LIÊN HỆ VỚI TÔI Ở ĐÂY!</p>
+
+            <!-- Links -->
+            <div class="links">
+                <!-- Zalo -->
+                <a href="https://zalo.me/0375095291" target="_blank" rel="noopener noreferrer" class="link-item zalo-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 48 48" width="26" height="26" fill="#0068ff">
+                            <path d="M24 4C12.95 4 4 12.95 4 24c0 3.96 1.15 7.66 3.13 10.78L4.35 42.9a1 1 0 0 0 1.25 1.25l8.12-2.78C16.84 43.15 20.34 44 24 44c11.05 0 20-8.95 20-20S35.05 4 24 4zm-7.6 15.35h13.2a1.2 1.2 0 0 1 .95 1.93l-8.73 11.07h8.18a1.2 1.2 0 1 1 0 2.4H16.4a1.2 1.2 0 0 1-.95-1.93l8.73-11.07h-7.78a1.2 1.2 0 1 1 0-2.4z"/>
+                        </svg>
+                    </div>
+                    <div class="text-group">
+                        <span class="title">Zalo</span>
+                        <span class="subtitle">Nhắn tin qua Zalo để được trả lời nhanh nhất</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </a>
+
+                <!-- Facebook -->
+                <a href="https://facebook.com/Z4ganX/" target="_blank" rel="noopener noreferrer" class="link-item">
+                    <div class="icon"><i class="fa-brands fa-facebook" style="color: #1877f2;"></i></div>
+                    <div class="text-group"><span class="title">Facebook</span></div>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </a>
+
+                <!-- TikTok -->
+                <a href="https://www.tiktok.com/@pawxd12" target="_blank" rel="noopener noreferrer" class="link-item">
+                    <div class="icon"><i class="fa-brands fa-tiktok"></i></div>
+                    <div class="text-group"><span class="title">TikTok</span></div>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </a>
+
+                <!-- Spotify -->
+                <a href="https://open.spotify.com/user/31ztruomgx4hd4cbhup3xr4vlf2a" target="_blank" rel="noopener noreferrer" class="link-item">
+                    <div class="icon"><i class="fa-brands fa-spotify" style="color: #1db954;"></i></div>
+                    <div class="text-group"><span class="title">Spotify</span></div>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </a>
+
+                <!-- Reddit -->
+                <a href="https://www.reddit.com/user/Total-Sea4458/" target="_blank" rel="noopener noreferrer" class="link-item">
+                    <div class="icon"><i class="fa-brands fa-reddit-alien" style="color: #ff4500;"></i></div>
+                    <div class="text-group"><span class="title">Reddit</span></div>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- 1. OVERLAY & AUDIO PLAYBACK ---
+        const overlay = document.getElementById('enter-overlay');
+        const audio = document.getElementById('bg-music');
+        overlay.addEventListener('click', () => {
+            overlay.style.opacity = '0';
+            overlay.style.pointerEvents = 'none';
+            setTimeout(() => overlay.remove(), 800);
+            audio.volume = 0.55;
+            audio.play().catch(() => {});
+        });
+
+        // --- 2. SMOOTH LERP CURSOR ---
+        const dot = document.getElementById('cursor-dot');
+        const ring = document.getElementById('cursor-ring');
+        let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+        let ringX = mouseX, ringY = mouseY;
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            dot.style.left = `${mouseX}px`;
+            dot.style.top = `${mouseY}px`;
+        });
+
+        function animateCursor() {
+            ringX += (mouseX - ringX) * 0.18;
+            ringY += (mouseY - ringY) * 0.18;
+            ring.style.left = `${ringX}px`;
+            ring.style.top = `${ringY}px`;
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        document.querySelectorAll('a, #enter-overlay, .avatar').forEach(item => {
+            item.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+            item.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+        });
+
+        // --- 3. CLICK SPARKS ✦ ---
+        const sparkIcons = ['✦', '✧', '★', '•'];
+        window.addEventListener('click', (e) => {
+            for (let i = 0; i < 7; i++) {
+                const spark = document.createElement('div');
+                spark.className = 'star-spark';
+                spark.innerText = sparkIcons[Math.floor(Math.random() * sparkIcons.length)];
+                document.body.appendChild(spark);
+
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 30 + Math.random() * 50;
+                const destX = Math.cos(angle) * dist;
+                const destY = Math.sin(angle) * dist;
+                const rot = (Math.random() - 0.5) * 360;
+
+                spark.style.left = `${e.clientX}px`;
+                spark.style.top = `${e.clientY}px`;
+
+                spark.animate([
+                    { transform: 'translate(0, 0) scale(1) rotate(0deg)', opacity: 1 },
+                    { transform: `translate(${destX}px, ${destY}px) scale(0) rotate(${rot}deg)`, opacity: 0 }
+                ], {
+                    duration: 650,
+                    easing: 'cubic-bezier(0.1, 1, 0.1, 1)'
+                }).onfinish = () => spark.remove();
+            }
+        });
+
+        // --- 4. RIPPLE BUTTON EFFECT ---
+        document.querySelectorAll('.link-item').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const rect = button.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                this.appendChild(ripple);
+
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // --- 5. 3D CARD TILT ---
+        const card = document.getElementById('card');
+        window.addEventListener('mousemove', (e) => {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            const deltaX = (e.clientX - centerX) / centerX;
+            const deltaY = (e.clientY - centerY) / centerY;
+            card.style.transform = `rotateY(${deltaX * 12}deg) rotateX(${-deltaY * 12}deg)`;
+        });
+
+        // --- 6. PARTICLES ASH / DUST OVER WALLPAPER ---
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5 + 0.3;
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.speedY = -Math.random() * 0.5 - 0.1; // Bụi trôi nhẹ lên trên
+                this.alpha = Math.random() * 0.6 + 0.2;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.y < 0 || this.x < 0 || this.x > canvas.width) {
+                    this.reset();
+                    this.y = canvas.height;
+                }
+            }
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 75; i++) particles.push(new Particle());
+
+        function loopParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(loopParticles);
+        }
+        loopParticles();
+    </script>
+</body>
+</html>
